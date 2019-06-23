@@ -13,4 +13,4 @@ dataRef | `XPMPPlaneSurfaces_t` | Description
 `<root>/engines/engine_rotation_angle_deg` | `engRotDegree` | Engine rotation angle, in degrees 0..360
 ...|to be|continued
 
-`<root>` refers to the beginning of the dataRef. Classically, this is `libxplanemp`. But also see the new feature of providing an app-specific root to avoid conflicts with other multiplayer plugins running in parallel.
+`<root>` refers to the beginning of the dataRef. Classically, this is `libxplanemp`. But also [see](https://github.com/TwinFan/libxplanemp/wiki) the new feature of providing an app-specific root to avoid conflicts with other multiplayer plugins running in parallel.
