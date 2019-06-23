@@ -1,6 +1,6 @@
-`libxplanemp` has a long history and many many thanks go to people like Ben Supnik, Chris Serio, Christopher Collins, Roland Winklmeier, Matthew Sutcliffe (as per Copyright), and its current maintainer kuroneko.
+`libxplanemp` has a long history and many many thanks go to people like Ben Supnik, Chris Serio, Roland Winklmeier, Matthew Sutcliffe, and its current maintainer Chris Collins.
 
-These pages list and partly document changes I have done in this fork. While I _try_ to maintain backward compatibility with applications basing on the [kuroneko fork](https://github.com/kuroneko/libxplanemp) I would, if need be, probably decide a bit more progressively as I am in the end not officially maintaining a public API but [LiveTraffic](https://github.com/TwinFan/LiveTraffic), for which I add features as are beneficial to this specific plugin.
+These pages list and partly document changes I have done in this TwinFan fork. While I _try_ to maintain backward compatibility with applications basing on the [kuroneko fork](https://github.com/kuroneko/libxplanemp) I would, if need be, probably decide a bit more progressively as I am in the end not officially maintaining a public API but [LiveTraffic](https://github.com/TwinFan/LiveTraffic), for which I add features as are beneficial to this specific plugin.
 
 ## Changes to Multiplayer/AI/TCAS handling
 The code regarding multiplayer handling has been refactored. Nearly all is now included in the `XPMPMultiplayerHandling`.
