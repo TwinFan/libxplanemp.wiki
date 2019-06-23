@@ -28,7 +28,7 @@ The code regarding multiplayer handling has been refactored. Nearly all is now i
     * `XPMPMultiplayerEnable` with a call to `XPMPMultiplayerDisable`.
 
 ## CSL dataRef Features
-* **A few more CSL dataRefs** are now available to OBJ8 CSL models, especially for engine/prop rotation, reversers, and the touch down event. As far as possible I tried to align with the [PilotEdge definitions](https://www.pilotedge.net/pages/csl-authoring). More details on a separate page.
+* **A few more CSL dataRefs** are now available to OBJ8 CSL models, especially for engine/prop rotation, reversers, and the touch down event. As far as possible I tried to align with the [PilotEdge definitions](https://www.pilotedge.net/pages/csl-authoring). More details on [a separate page](https://github.com/TwinFan/libxplanemp/wiki/OBJ8-CSL-dataRefs).
 * **CSL dataRef root string:** As a workaround for **parallel usage of several `libxplanemp`-based plugins** - until a smarter way is available or the concept becomes obsolete with instancing - the following is changed:
     * The lib now registers all CSL dataRefs with `XPMP_CLIENT_NAME` as the leading root string instead of `libxplanemp`. E.g., in LiveTraffic the gear ratio CSL dataRef is registered as `LT/controls/gear_ratio`.
     * Optionally and _enabled_ by default, the lib _additionally_ registers the original `libxplanemp` dataRefs as before. So if you don't do anything to your app nothing should change.
