@@ -10,7 +10,13 @@ kuroneko has [documentation about the classic dataRefs](https://github.com/kuron
 
 dataRef | `XPMPPlaneSurfaces_t` | Description
 ------- | -------------------- | -----------
-`libxplanemp/engines/` `engine_rotation_angle_deg` | `engRotDegree` | Engine rotation angle, in degrees 0..360
-...|to be|continued
+`libxplanemp/engines/` `engine_rotation_angle_deg` | `engRotDegree` | Engine rotation angle, in degrees 0..360, often also used for rotors
+`libxplanemp/engines/` `engine_rotation_speed_rpm` | `engRotRpm` | Engines' revolutions per minute, often also used for rotors
+`libxplanemp/engines/` `engine_rotation_speed_rad_sec` | `engRotRpm` | Engines' rpm multiplied by `pi/30`
+`libxplanemp/engines/` `prop_rotation_angle_deg` | `propRotDegree` | Propellors' rotation angle, in degrees 0..360 
+`libxplanemp/engines/` `prop_rotation_speed_rpm` | `propRotRpm` | Propellors' revolutions per minute
+`libxplanemp/engines/` `prop_rotation_speed_rad_sec` | `propRotRpm` | Propellors' rpm multiplied by `pi/30`
+`libxplanemp/engines/` `thrust_reverser_deploy_ratio` | `reversRatio` | Reversers' open ratio, 0.0...1.0
+`libxplanemp/misc/` `touch_down` | `touchDown` | Moment of touch down = 1.0, otherwise 0.0
 
-`<root>` refers to the beginning of the dataRef. Classically, this is `libxplanemp`. But also [see](https://github.com/TwinFan/libxplanemp/wiki) the new feature of providing an app-specific root to avoid conflicts with other multiplayer plugins running in parallel.
+Also [see](https://github.com/TwinFan/libxplanemp/wiki) the new feature of providing an app-specific replacement for `libxplanemp` as the beginning of the dataRef. This shall avoid conflicts with other multiplayer plugins running in parallel.
