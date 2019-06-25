@@ -23,7 +23,21 @@ The code regarding multiplayer handling has been refactored. Nearly all is now i
     * This would not be a big issue if every drawing frame would be of exactly equal length...but they aren't. And as each frame has a tiny bit different length the camera is off by _varying_ distances. And these variations are visible as jittering planes when viewed closely with such camera plugins.
     * Now the _next_ position is reported in the multiplayer dataRefs, the camera plugins picks up the _next_ location, calculates its camera position based on it, and the multiplayer planes are positioned right there. No jitter.
 * All `sim/multiplayer/position/plane...` dataRefs are now filled, including the `v_x/y/z` dataRefs for cartesian velocity, which some plugins use to determine speed.
-* `XPMPMultiplayerDisable` possible now in mid-flight to release control of AI planes. It is important now (but was not enforced earlier) to match each call to
+* **Textual aircraft and flight information** is provided via [shared dataRefs](https://developer.x-plane.com/sdk/XPLMDataAccess/#XPLMShareData) of type `xplmType_Data` as [suggested by FSTramp](https://forums.x-plane.org/index.php?/files/file/52997-fstrampfree/):
+    * `sim/multiplayer/position/plane#_tailnum` - Tail number, registration
+    * `sim/multiplayer/position/plane#_ICAO` - ICAO Aircraft type
+    * `sim/multiplayer/position/plane#_manufacturer` - Aircraft manufacturer, human readable
+    * `sim/multiplayer/position/plane#_model` - Aircraft model, human readable
+    * `sim/multiplayer/position/plane#_ICAOairline` - ICAO airline/operator code
+    * `sim/multiplayer/position/plane#_airline` - Airline/operator
+    * `sim/multiplayer/position/plane#_flightnum` - Flight number
+    * `sim/multiplayer/position/plane#_apt_from` - Origin airport
+    * `sim/multiplayer/position/plane#_apt_to` - Destination airport
+    
+    The plugin using `libxplanemp` will be queried for these texts via a call to the `XPMPPlaneData_f` callback with new data type `xpmpDataType_InfoTexts`. `ioData` points to the new `XPMPInfoTexts_t` structure. Texts shall be zero-terminated. For performance reasons, the application shall only return `xpmpData_NewData` if there really is new data to be published.
+
+    A plugin wanting to _use_ this data must also call `XPLMShareData`, can optionally thereby register a notification callback, then calls `XPLMFindDataRef` and `XPLMGetDatab` as usual. Provide at least a 40 character buffer to be on the safe side.
+* `XPMPMultiplayerDisable` possible now in **mid-flight to release control of AI planes**. It is important now (but was not enforced earlier) to match each call to
     * `XPMPMultiplayerInit`with a call to `XPMPMultiplayerCleanup`, and
     * `XPMPMultiplayerEnable` with a call to `XPMPMultiplayerDisable`.
 
