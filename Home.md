@@ -23,7 +23,7 @@ The code regarding multiplayer handling has been refactored. Nearly all is now i
     * This would not be a big issue if every drawing frame would be of exactly equal length...but they aren't. And as each frame has a tiny bit different length the camera is off by _varying_ distances. And these variations are visible as jittering planes when viewed closely with such camera plugins.
     * Now the _next_ position is reported in the multiplayer dataRefs, the camera plugins picks up the _next_ location, calculates its camera position based on it, and the multiplayer planes are positioned right there. No jitter.
 * All `sim/multiplayer/position/plane...` dataRefs are now filled, including the `v_x/y/z` dataRefs for cartesian velocity, which some plugins use to determine speed.
-* **Textual aircraft and flight information** is provided via [shared dataRefs](https://developer.x-plane.com/sdk/XPLMDataAccess/#XPLMShareData) of type `xplmType_Data` as [suggested by FSTramp](https://forums.x-plane.org/index.php?/files/file/52997-fstrampfree/):
+* **Textual aircraft and flight information** is provided via [shared dataRefs](https://developer.x-plane.com/sdk/XPLMDataAccess/#XPLMShareData) of type `xplmType_Data` as [suggested by FSTramp](https://forums.x-plane.org/index.php?/files/file/52997-fstrampfree/) ([LiveTraffic issue #144](https://github.com/TwinFan/LiveTraffic/issues/144)):
     * `sim/multiplayer/position/plane#_tailnum` - Tail number, registration
     * `sim/multiplayer/position/plane#_ICAO` - ICAO Aircraft type
     * `sim/multiplayer/position/plane#_manufacturer` - Aircraft manufacturer, human readable
