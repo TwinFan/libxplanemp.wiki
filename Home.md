@@ -57,4 +57,5 @@ The code regarding multiplayer handling has been refactored. Nearly all is now i
 ## Fixes
 * Matching by `Doc8643` aircraft type in `CSL_MatchPlane` (part of [LiveTraffic issue #44](https://github.com/TwinFan/LiveTraffic/issues/44))
 * SSAA scaling hack only if HDR is on (`XPMPDefaultPlaneRenderer`)
+* Fixed a race condition causing a CTD when creating several planes using the same OBJ7 model in the same drawing cycle ([LiveTraffic issue 145](https://github.com/TwinFan/LiveTraffic/issues/145))
 * `xsb_aircraft.txt` parameter interpretations and warnings (`Parse...` functions) corrected including `valid/got LIGHTS` ([LiveTraffic issue #131](https://github.com/TwinFan/LiveTraffic/issues/131)). Repeated warnings suppressed ([LiveTraffic issue #118](https://github.com/TwinFan/LiveTraffic/issues/118))
